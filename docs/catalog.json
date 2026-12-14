@@ -1,1 +1,74 @@
-{"schemaVersion":1,"apps":[]}
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "n-on-snak",
+      "name": "N-on-Snak",
+      "description": "Jeu Android développé par N2L Labs.",
+      "category": "Jeux",
+      "version": "v1.0.0",
+      "platform": "android",
+      "developer": "N2L Labs",
+      "filename": "Snake.apk",
+      "sizeBytes": 990938,
+      "sha256": "3524c96d141ff4f1ffc600a3e1f728acba935375bd9402835b96953ea29521a7",
+      "repository": "https://github.com/n2llaboratoir-sketch/N-on-Snak",
+      "releaseUrl": "https://github.com/n2llaboratoir-sketch/N-on-Snak/releases/tag/v1.0.0",
+      "assetUrl": "https://github.com/n2llaboratoir-sketch/N-on-Snak/releases/download/v1.0.0/Snake.apk",
+      "channel": "stable",
+      "security": {
+        "status": "pending",
+        "digestSource": "github",
+        "antivirus": "not_scanned",
+        "signature": "not_verified"
+      },
+      "installEnabled": false
+    },
+    {
+      "id": "microbial-domination",
+      "name": "Microbial Domination",
+      "description": "Jeu Android développé par N2L Labs.",
+      "category": "Jeux",
+      "version": "v1.0.0",
+      "platform": "android",
+      "developer": "N2L Labs",
+      "filename": "Microbil-Domination.apk",
+      "sizeBytes": 3459297,
+      "sha256": "9ed6c210dff8ef75afc5785a19987b539037075cd58ccac5651289376ca22d5e",
+      "repository": "https://github.com/n2llaboratoir-sketch/Microbial-Domination",
+      "releaseUrl": "https://github.com/n2llaboratoir-sketch/Microbial-Domination/releases/tag/v1.0.0",
+      "assetUrl": "https://github.com/n2llaboratoir-sketch/Microbial-Domination/releases/download/v1.0.0/Microbil-Domination.apk",
+      "channel": "stable",
+      "security": {
+        "status": "pending",
+        "digestSource": "github",
+        "antivirus": "not_scanned",
+        "signature": "not_verified"
+      },
+      "installEnabled": false
+    },
+    {
+      "id": "novacut-studio",
+      "name": "NovaCut Studio",
+      "description": "Application de montage vidéo pour Android, en version bêta.",
+      "category": "Montage vidéo",
+      "version": "v0.1.0-beta",
+      "platform": "android",
+      "developer": "N2L Labs",
+      "filename": "NovaCut.apk",
+      "sizeBytes": 100247179,
+      "sha256": "b3edc12e2bd64876eb38a8fff67d5fd36d9073d2ef423be5cc718bbf06594ac0",
+      "repository": "https://github.com/n2llaboratoir-sketch/NovaCut-Studio",
+      "releaseUrl": "https://github.com/n2llaboratoir-sketch/NovaCut-Studio/releases/tag/v0.1.0-beta",
+      "assetUrl": "https://github.com/n2llaboratoir-sketch/NovaCut-Studio/releases/download/v0.1.0-beta/NovaCut.apk",
+      "channel": "beta",
+      "security": {
+        "status": "pending",
+        "digestSource": "github",
+        "antivirus": "not_scanned",
+        "signature": "not_verified"
+      },
+      "installEnabled": false
+    }
+  ]
+}
