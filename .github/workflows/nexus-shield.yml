@@ -1,0 +1,76 @@
+name: Nexus Shield
+on:
+  push:
+    branches: [main]
+    paths: ['security/candidate.json', 'security/validate.py', '.github/workflows/nexus-shield.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nexus-shield-main
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install scanners
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav clamav-freshclam aapt apksigner
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+      - name: Validate files (no publishing credentials)
+        run: python3 security/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-payload
+          path: security/validated-payload.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: scan
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-payload
+          path: validated
+      - name: Sign on separate runner
+        env:
+          NEXUS_SIGNING_KEY: ${{ secrets.NEXUS_SIGNING_KEY }}
+        run: |
+          set -eu
+          umask 077
+          key=$(mktemp)
+          signature=$(mktemp)
+          trap 'rm -f "$key" "$signature"' EXIT
+          test -n "$NEXUS_SIGNING_KEY"
+          printf '%s\n' "$NEXUS_SIGNING_KEY" > "$key"
+          openssl dgst -sha256 -sign "$key" -out "$signature" validated/validated-payload.json
+          openssl dgst -sha256 -verify security/public.pem -signature "$signature" validated/validated-payload.json
+          mkdir -p docs
+          python3 - "$signature" <<'PY'
+          import base64,json,pathlib,sys
+          p=pathlib.Path('validated/validated-payload.json').read_bytes()
+          s=pathlib.Path(sys.argv[1]).read_bytes()
+          assert len(p)<10_000_000
+          pathlib.Path('docs/catalog-v7.json').write_text(json.dumps({'payload':base64.b64encode(p).decode(),'signature':base64.b64encode(s).decode()}))
+          PY
+      - name: Publish signed catalog
+        run: |
+          git config user.name 'Nexus Shield'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/catalog-v7.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Nexus Shield: signed catalog'
+          git push origin HEAD:main
